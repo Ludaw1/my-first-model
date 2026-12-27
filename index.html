@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<title>Digit reader</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' fill='%23283a8f'/%3E%3Cpath d='M5 5c1-3 6-2 6 .5C11 8 5 10 5 12.5h6.5' fill='none' stroke='white' stroke-width='2' stroke-linecap='round'/%3E%3C/svg%3E">
+<!-- Raise every v=1 below, and in app.js, whenever you update the site or retrain,
+     so browsers load the new files together. -->
+<link rel="stylesheet" href="styles.css?v=1">
+</head>
+<body>
+<h1>Draw a digit</h1>
+<main>
+  <section class="draw">
+    <canvas id="pad" width="560" height="560" role="img" aria-label="Drawing area. Draw one digit from 0 to 9 with a finger or the mouse."></canvas>
+    <button id="clear">Clear</button>
+  </section>
+  <section class="result">
+    <div id="answer" role="status"><span id="digit"></span><p id="words">Loading the model</p></div>
+    <ol id="bars" aria-label="How likely the model thinks each digit is"></ol>
+    <div class="sees">
+      <canvas id="small" width="28" height="28" role="img" aria-label="The drawing shrunk to 28 by 28 pixels"></canvas>
+      <p>This is all the model sees: your drawing shrunk to 28 by 28 pixels.</p>
+    </div>
+  </section>
+</main>
+<section id="about" hidden>
+  <h2>How well it learned</h2>
+  <p id="score"></p>
+  <p id="mixups"></p>
+  <p>It only knows single digits, so it will still pick one if you draw a letter or a face.</p>
+</section>
+<noscript>This page needs JavaScript turned on.</noscript>
+<script type="module" src="app.js?v=1"></script>
+</body>
+</html>
